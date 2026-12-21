@@ -1,4 +1,6 @@
-import { Car, Leaf, SunMedium, Thermometer, Zap, Fuel } from "lucide-react";
+import { useEffect, useState } from "react";
+import dayjs from "dayjs";
+import { Bike, Car, Leaf, SunMedium, Thermometer, Zap, Fuel } from "lucide-react";
 import StatTile from "./StatTile";
 import { toneForRange } from "@/lib/tone";
 import type { CacheEntry } from "@/lib/cache/types";
@@ -105,6 +107,37 @@ export function FuelTile({ entry }: { entry?: CacheEntry<FuelData> }) {
       label="E10 Königstein"
       noData={price == null}
       stale={entry?.stale}
+    />
+  );
+}
+
+/** Days until the next 1 May (the big bike race). */
+function daysUntilFirstOfMay(now: Date = new Date()): number {
+  const today = dayjs(now).startOf("day");
+  let race = dayjs(new Date(today.year(), 4, 1));
+  if (race.isBefore(today)) race = race.add(1, "year");
+  return race.diff(today, "day");
+}
+
+export function RaceCountdownTile() {
+  // Null until mounted: server and client may disagree on the date/timezone,
+  // which would cause a hydration mismatch.
+  const [days, setDays] = useState<number | null>(null);
+
+  useEffect(() => {
+    const update = () => setDays(daysUntilFirstOfMay());
+    update();
+    const interval = setInterval(update, 60 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <StatTile
+      icon={Bike}
+      value={days === 0 ? "Heute!" : `${days} ${days === 1 ? "Tag" : "Tage"}`}
+      label="bis zum 1. Mai – Radrennen"
+      noData={days == null}
+      tone="good"
     />
   );
 }

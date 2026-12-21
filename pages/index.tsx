@@ -12,6 +12,7 @@ import {
   EnergyTile,
   TibberTile,
   FuelTile,
+  RaceCountdownTile,
 } from "@/components/dashboard/StatTiles";
 import { formatClock } from "@/lib/date";
 import type { TrafficData } from "@/lib/sources/traffic";
@@ -87,6 +88,10 @@ export default function Home({ initialData }: DashboardProps) {
 
   return (
     <div className="flex h-screen w-screen flex-col gap-2 overflow-hidden p-3">
+      <div className="flex shrink-0">
+        <RaceCountdownTile />
+      </div>
+
       <div className="grid shrink-0 grid-cols-[repeat(6,minmax(0,1fr))] gap-2">
         <TrafficTile entry={data.traffic as CacheEntry<TrafficData>} />
         <ElectricityTile
