@@ -67,10 +67,41 @@ interface UnifiDevice {
 
 const normMac = (m: string) => m.trim().toLowerCase().replace(/-/g, ":");
 
-async function loadConfig(): Promise<UnifiConfig> {
-  const file =
+function configFile(): string {
+  return (
     process.env.UNIFI_CONFIG_FILE ??
-    path.join(process.cwd(), "unifi.config.json");
+    path.join(process.cwd(), "unifi.config.json")
+  );
+}
+
+/** Adds a device to knownClients in unifi.config.json. Throws on an invalid MAC. */
+export async function addKnownClient(
+  rawMac: string,
+  name?: string,
+): Promise<{ mac: string; added: boolean }> {
+  // Accepts aa:bb:..., aa-bb-..., aabb.ccdd.eeff or aabbccddeeff.
+  const hex = rawMac.trim().toLowerCase().replace(/[:.-]/g, "");
+  const mac = /^[0-9a-f]{12}$/.test(hex) ? hex.replace(/(..)(?!$)/g, "$1:") : "";
+  if (!mac) throw new Error("Invalid MAC address");
+
+  const config = await loadConfig();
+  const list = config.knownClients ?? [];
+  if (list.some((k) => normMac(typeof k === "string" ? k : k.mac) === mac)) {
+    return { mac, added: false };
+  }
+  const label = name?.trim();
+  list.push(label ? { mac, name: label } : mac);
+  config.knownClients = list;
+
+  const file = configFile();
+  const tmp = `${file}.tmp`;
+  await fs.writeFile(tmp, JSON.stringify(config, null, 2) + "\n", "utf-8");
+  await fs.rename(tmp, file);
+  return { mac, added: true };
+}
+
+async function loadConfig(): Promise<UnifiConfig> {
+  const file = configFile();
   try {
     return JSON.parse(await fs.readFile(file, "utf-8")) as UnifiConfig;
   } catch (error) {
