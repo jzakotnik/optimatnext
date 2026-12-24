@@ -88,11 +88,7 @@ export default function Home({ initialData }: DashboardProps) {
 
   return (
     <div className="flex h-screen w-screen flex-col gap-2 overflow-hidden p-3">
-      <div className="flex shrink-0">
-        <RaceCountdownTile />
-      </div>
-
-      <div className="grid shrink-0 grid-cols-[repeat(6,minmax(0,1fr))] gap-2">
+      <div className="grid shrink-0 grid-cols-[repeat(7,minmax(0,1fr))] gap-2">
         <TrafficTile entry={data.traffic as CacheEntry<TrafficData>} />
         <ElectricityTile
           entry={data.electricitymaps as CacheEntry<ElectricityMapsData>}
@@ -101,6 +97,7 @@ export default function Home({ initialData }: DashboardProps) {
         <WeatherTile entry={data.weather as CacheEntry<WeatherData>} />
         <TibberTile entry={data.tibber as CacheEntry<TibberData>} />
         <FuelTile entry={data.fuel as CacheEntry<FuelData>} />
+        <RaceCountdownTile />
       </div>
 
       <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,auto)_minmax(11rem,1fr)] gap-2">
