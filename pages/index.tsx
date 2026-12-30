@@ -12,7 +12,6 @@ import {
   EnergyTile,
   TibberTile,
   FuelTile,
-  RaceCountdownTile,
 } from "@/components/dashboard/StatTiles";
 import { formatClock } from "@/lib/date";
 import type { TrafficData } from "@/lib/sources/traffic";
@@ -87,8 +86,8 @@ export default function Home({ initialData }: DashboardProps) {
   }, [poll]);
 
   return (
-    <div className="flex h-screen w-screen flex-col gap-2 overflow-hidden p-3">
-      <div className="grid shrink-0 grid-cols-[repeat(7,minmax(0,1fr))] gap-2">
+    <div className="flex w-full flex-col gap-2 p-3 lg:h-screen lg:overflow-hidden">
+      <div className="grid shrink-0 grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         <TrafficTile entry={data.traffic as CacheEntry<TrafficData>} />
         <ElectricityTile
           entry={data.electricitymaps as CacheEntry<ElectricityMapsData>}
@@ -97,12 +96,11 @@ export default function Home({ initialData }: DashboardProps) {
         <WeatherTile entry={data.weather as CacheEntry<WeatherData>} />
         <TibberTile entry={data.tibber as CacheEntry<TibberData>} />
         <FuelTile entry={data.fuel as CacheEntry<FuelData>} />
-        <RaceCountdownTile />
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,auto)_minmax(11rem,1fr)] gap-2">
+      <div className="flex flex-col gap-2 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-1 lg:grid-rows-[minmax(0,auto)_minmax(11rem,1fr)]">
         <NewsPanel entry={data.news as CacheEntry<NewsData>} />
-        <div className="flex min-h-0 gap-2">
+        <div className="flex flex-col gap-2 lg:min-h-0 lg:flex-row">
           <NetworkPanel entry={data.unifi as CacheEntry<UnifiData>} />
           <CalendarPanel
             entry={data.calendar as CacheEntry<CalendarEvent[]>}

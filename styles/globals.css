@@ -23,7 +23,15 @@ body {
   font-family: var(--font-sans);
   /* Base sized up for a low-resolution screen viewed from a few meters away. */
   font-size: 17px;
-  overflow: hidden;
+}
+
+/* The wall display never scrolls; phones and tablets scroll the stacked page.
+   Keep in sync with the lg: breakpoint used in pages/index.tsx. */
+@media (width >= 64rem) {
+  html,
+  body {
+    overflow: hidden;
+  }
 }
 
 * {
