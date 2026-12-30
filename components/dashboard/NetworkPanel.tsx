@@ -57,8 +57,14 @@ export default function NetworkPanel({
           </li>
         )}
         {d.unknownClients.map((u) => (
-          <li key={u.mac} className="break-words lg:truncate text-(--color-bad)">
-            {formatDateTime(new Date(u.firstSeen).toISOString())} Neu: {u.name}
+          <li key={u.mac} className="text-(--color-bad)">
+            <div className="break-words lg:truncate">
+              {formatDateTime(new Date(u.firstSeen).toISOString())} Neu: {u.name}
+            </div>
+            {/* Own line, so a long name can't truncate it. Without a hostname the name is the MAC. */}
+            {u.name !== u.mac && (
+              <div className="font-mono text-lg leading-tight">{u.mac}</div>
+            )}
           </li>
         ))}
         {d.poorSignals.map((p) => (
