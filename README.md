@@ -2,7 +2,7 @@
 
 ## What is it about?
 
-I wanted to have a simple dashboard in the kitchen displaying relevant information for the family life - home related information plus stuff like calendar and news. It runs on a small, low-resolution (1366x768) always-on kitchen screen, so the UI is built for high contrast and readability at a distance rather than for touch interaction.
+I wanted to have a simple dashboard in the kitchen displaying relevant information for the family life - home related information plus stuff like calendar and news. It runs on a small, low-resolution (1366x768) always-on kitchen screen, so the UI is built for high contrast and readability at a distance rather than for touch interaction. On phones and other screens narrower than 1024px, the tiles and panels stack and the page scrolls.
 
 ![Screenshot](./doc/screenshot1.png "Screenshot")
 

@@ -16,7 +16,7 @@ export default function NetworkPanel({
         icon={Wifi}
         title="Netzwerk"
         stale={entry?.stale}
-        className="min-w-0 flex-1 overflow-hidden"
+        className="min-w-0 overflow-hidden lg:flex-1"
       >
         <p className="text-2xl text-(--color-fg-muted)">Keine Daten</p>
         {entry?.error && (
@@ -37,7 +37,7 @@ export default function NetworkPanel({
       icon={Wifi}
       title={`Netzwerk · ${d.clientsOnline} Geräte`}
       stale={entry?.stale}
-      className="min-w-0 flex-1 overflow-hidden"
+      className="min-w-0 overflow-hidden lg:flex-1"
     >
       <ul className="space-y-1 text-2xl font-semibold leading-snug">
         <li
@@ -52,19 +52,19 @@ export default function NetworkPanel({
               : "Neue unbekannte Geräte"}
         </li>
         {d.unknownClients.length === 0 && (
-          <li className="truncate text-(--color-good)">
+          <li className="break-words lg:truncate text-(--color-good)">
             Keine unbekannten Geräte
           </li>
         )}
         {d.unknownClients.map((u) => (
-          <li key={u.mac} className="truncate text-(--color-bad)">
+          <li key={u.mac} className="break-words lg:truncate text-(--color-bad)">
             {formatDateTime(new Date(u.firstSeen).toISOString())} Neu: {u.name}
           </li>
         ))}
         {d.poorSignals.map((p) => (
           <li
             key={`${p.mac}-${p.at}`}
-            className="truncate text-(--color-fg-muted)"
+            className="break-words lg:truncate text-(--color-fg-muted)"
           >
             {formatDateTime(new Date(p.at).toISOString())} {p.name} {p.signal} dBm
           </li>
